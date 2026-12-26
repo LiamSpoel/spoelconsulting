@@ -668,6 +668,14 @@ h1 b { font-weight: 500; color: var(--blue); }
     font-family: 'Space Mono', monospace; font-size: 0.68rem;
     color: var(--text); background: var(--bg); padding: 3px 8px;
 }
+/* Services line: one row where it fits, otherwise two on top and one centred below */
+.sub, .sub-pair { display: flex; justify-content: center; align-items: center; gap: 0 1.2em; white-space: nowrap; }
+.sub { font-size: clamp(0.56rem, 1.5vw, 0.62rem); }
+@media (max-width: 520px) {
+    .sub { flex-direction: column; gap: 0.7em; font-size: clamp(0.5rem, 3vw, 0.72rem); letter-spacing: 0.1em; padding: 0; }
+    .sub-pair { gap: 0 0.8em; }
+    .sep-last { display: none; }
+}
 a:focus-visible { outline: 2px solid var(--blue-bright); outline-offset: 3px; }
 h1.page-title { margin-top: 0; }
 .channels { max-width: 560px; }
