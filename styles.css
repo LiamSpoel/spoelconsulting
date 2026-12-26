@@ -676,6 +676,13 @@ h1 b { font-weight: 500; color: var(--blue); }
     .sub-pair { gap: 0 0.8em; }
     .sep-last { display: none; }
 }
+/* Title block: an even two by two on phones */
+@media (max-width: 520px) {
+    .titleblock { display: grid; grid-template-columns: 1fr 1fr; font-size: clamp(0.44rem, 2.2vw, 0.62rem); letter-spacing: 0.08em; }
+    .tb-cell { white-space: normal; }
+    .tb-cell:nth-child(even) { border-right: none; }
+    .tb-cell:nth-child(-n+2) { border-bottom: 1px solid rgba(77,133,255,0.3); }
+}
 a:focus-visible { outline: 2px solid var(--blue-bright); outline-offset: 3px; }
 h1.page-title { margin-top: 0; }
 .channels { max-width: 560px; }
