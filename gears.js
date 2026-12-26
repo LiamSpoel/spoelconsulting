@@ -100,13 +100,29 @@
         scrollVel += dy * SCROLL_GAIN;
     }, { passive: true });
 
-    /* wheel input also spins the gears when the page itself has nothing
-       to scroll (the home hero fits one screen) */
-    window.addEventListener('wheel', (e) => {
+    /* Wheel and swipe also spin the gears whenever the page itself can't move
+       that way (the home hero fits one screen). When it can, the scroll
+       listener above already does the work. */
+    const stuck = (dy) => {
         const doc = document.documentElement;
-        if (doc.scrollHeight <= doc.clientHeight + 2) {
-            scrollVel += e.deltaY * SCROLL_GAIN;
-        }
+        const room = doc.scrollHeight - doc.clientHeight;
+        return room <= 2 || (dy > 0 ? window.scrollY >= room - 1 : window.scrollY <= 0);
+    };
+
+    window.addEventListener('wheel', (e) => {
+        if (stuck(e.deltaY)) scrollVel += e.deltaY * SCROLL_GAIN;
+    }, { passive: true });
+
+    let touchY = null;
+    const track = (e) => { touchY = e.touches.length === 1 ? e.touches[0].clientY : null; };
+    window.addEventListener('touchstart', track, { passive: true });
+    window.addEventListener('touchend', track, { passive: true });
+    window.addEventListener('touchcancel', () => { touchY = null; }, { passive: true });
+    window.addEventListener('touchmove', (e) => {
+        if (touchY === null || e.touches.length !== 1) return;
+        const dy = touchY - e.touches[0].clientY;   // swipe up = scroll down
+        touchY = e.touches[0].clientY;
+        if (stuck(dy)) scrollVel += dy * SCROLL_GAIN;
     }, { passive: true });
 
     let t0 = performance.now();

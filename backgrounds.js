@@ -33,7 +33,14 @@ function mount(cv, art) {
 const MODES = [[3, 1], [4, 2], [5, 3], [3, 5], [4, 1]];
 let push = 0;
 addEventListener('wheel', e => { push += e.deltaY * 0.00025; }, { passive: true });
-let lastY = scrollY;
+let lastY = scrollY, touchY = null;
+const track = e => { touchY = e.touches.length === 1 ? e.touches[0].clientY : null; };
+for (const n of ['touchstart', 'touchend', 'touchcancel']) addEventListener(n, track, { passive: true });
+addEventListener('touchmove', e => {
+  if (touchY === null || e.touches.length !== 1) return;
+  const d = document.documentElement, dy = touchY - e.touches[0].clientY; touchY = e.touches[0].clientY;
+  if (d.scrollHeight - d.clientHeight <= 2) push += dy * 0.0004;
+}, { passive: true });
 addEventListener('scroll', () => { push += (scrollY - lastY) * 0.0004; lastY = scrollY; }, { passive: true });
 const contours = {
   moves: true,
